@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7fb" />
+  <meta name="description" content="Portfolio" id="meta-description" />
+  <meta name="keywords" content="" id="meta-keywords" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand-mark" id="brand-mark">YST</span>
+      <span class="brand-name" id="brand-name">Portfolio</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+        <span class="theme-icon">◐</span>
+      </button>
+      <a class="button button-small button-dark" id="header-resume" href="#" target="_blank" rel="noreferrer">Résumé ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="availability-pill"><span class="status-dot"></span><span id="availability"></span></div>
+        <p class="eyebrow" id="hero-eyebrow"></p>
+        <h1 id="hero-title"><span id="hero-prefix"></span> <span class="gradient-text" id="rotating-word"></span>.</h1>
+        <p class="hero-description" id="hero-description"></p>
+        <div class="hero-actions">
+          <a class="button button-primary" id="hero-primary" href="#projects"></a>
+          <a class="button button-ghost" id="hero-secondary" href="#contact"></a>
+        </div>
+        <div class="social-row" id="social-row"></div>
+      </div>
+
+      <div class="hero-visual" aria-label="Professional identity card">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="identity-card glass-card">
+          <div class="identity-top">
+            <div class="avatar" id="avatar-initials"></div>
+            <div>
+              <p class="mini-label">Currently focused on</p>
+              <h2 id="identity-role"></h2>
+            </div>
+          </div>
+          <div class="signal-list">
+            <div><span>01</span><p>Data → insight</p></div>
+            <div><span>02</span><p>Models → decisions</p></div>
+            <div><span>03</span><p>AI → useful products</p></div>
+          </div>
+          <div class="code-strip"><span>python</span><span>ml</span><span>rag</span><span>api</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip section-shell" id="quick-facts" aria-label="Quick facts"></section>
+
+    <section class="section-shell section" id="about">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-heading"></h2>
+        </div>
+        <div class="about-copy" id="about-copy"></div>
+      </div>
+      <div class="interest-row" id="interest-row"></div>
+    </section>
+
+    <section class="section-shell section audience-grid" id="audiences"></section>
+
+    <section class="section-shell section" id="projects">
+      <div class="section-heading project-heading">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>Projects built around real problems.</h2>
+        </div>
+        <div class="filters" id="project-filters" aria-label="Project filters"></div>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <section class="section-shell section" id="skills">
+      <div class="section-heading">
+        <p class="eyebrow">Capabilities</p>
+        <h2>Tools I use to move from idea to implementation.</h2>
+      </div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <section class="section-shell section two-column-section" id="experience">
+      <div>
+        <div class="section-heading">
+          <p class="eyebrow">Experience</p>
+          <h2>Hands-on learning in real development environments.</h2>
+        </div>
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+      <aside>
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">Education</p>
+          <h2>Foundation</h2>
+        </div>
+        <div class="education-list" id="education-list"></div>
+      </aside>
+    </section>
+
+    <section class="section-shell section" id="certifications">
+      <div class="section-heading">
+        <p class="eyebrow">Continuous learning</p>
+        <h2>Certifications & simulations.</h2>
+      </div>
+      <div class="cert-grid" id="cert-grid"></div>
+    </section>
+
+    <section class="section-shell section" id="contact">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <p class="eyebrow">Let's work together</p>
+          <h2 id="collab-heading"></h2>
+          <p id="collab-text"></p>
+          <div class="collab-list" id="collab-list"></div>
+        </div>
+        <div class="contact-actions">
+          <a class="button button-light" id="email-cta" href="#">Email me ↗</a>
+          <a class="button button-outline-light" id="linkedin-cta" href="#" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <p class="contact-email" id="contact-email"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <p id="footer-copyright"></p>
+    <p id="footer-note"></p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog">
+    <button class="dialog-close" id="dialog-close" aria-label="Close project details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
