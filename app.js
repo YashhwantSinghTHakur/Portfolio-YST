@@ -1,183 +1,88 @@
-const d = window.PORTFOLIO_DATA;
-const $ = (sel) => document.querySelector(sel);
-const el = (tag, cls, text) => {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text !== undefined) node.textContent = text;
-  return node;
+'use strict';
+document.body.classList.add('js-ready');
+const data = window.PORTFOLIO_DATA;
+const repoBase = 'https://github.com/YashhwantSinghTHakur/';
+const projectConfig = {
+  ragenius: { title: 'RAGenius · Video to knowledge', group: 'ai', repo: 'RAGenius-Ganrative-Ai-Context-Engine', art: 'rag', label: 'LOCAL AI · CONTEXT-AWARE LEARNING', caption: 'Course videos. Searchable knowledge. Helpful answers.', visual: '<div class="pipeline" aria-hidden="true"><span><b>▤</b>Video</span><i></i><span><b>⌘</b>Retrieval</span><i></i><span><b>✳</b>Answers</span></div>' },
+  'house-price': { title: 'California housing prediction', group: 'data', repo: 'House-Price-Prediction', art: 'housing', label: 'MACHINE LEARNING · REGRESSION', caption: 'Explore. Engineer. Train. Evaluate.', visual: '<div class="chart" aria-hidden="true">' + [29,45,40,65,79,100,112].map(h => '<span style="height:'+h+'px"></span>').join('') + '</div>' },
+  'freemium-gaming': { title: 'Understanding player retention', group: 'data', repo: 'Freemium-Gaming-Monetization-Player-Retention', art: 'gaming', label: 'DATA ANALYTICS · PLAYER BEHAVIOR', caption: 'Engagement, monetization, and churn analysis.', visual: '<div class="cohorts" aria-hidden="true">' + '<span></span>'.repeat(28) + '</div>' },
+  'deepfake-interception': { title: 'Deepfake & voice detection', group: 'ai', repo: 'AI-Based-RealTime-DeepFake-And-Voice-Interception-System', art: 'deepfake', label: 'ONGOING TEAM PROJECT · MULTIMODAL AI', caption: 'Exploring authenticity across video and audio.', visual: '<div class="wave" aria-hidden="true">' + [12,22,37,58,35,70,95,65,43,80,110,72,46,83,60,36,58,28,17,10].map(h => '<span style="height:'+h+'px"></span>').join('') + '</div>' }
 };
-
-// SEO
- document.title = d.seo.title;
- $("#meta-description").setAttribute("content", d.seo.description);
- $("#meta-keywords").setAttribute("content", d.seo.keywords);
-
-// Header + hero
-$("#brand-mark").textContent = d.person.initials;
-$("#brand-name").textContent = d.person.shortName;
-$("#availability").textContent = d.person.availability;
-$("#hero-eyebrow").textContent = d.hero.eyebrow;
-$("#hero-prefix").textContent = d.hero.titlePrefix;
-$("#hero-description").textContent = d.hero.description;
-$("#hero-primary").textContent = d.hero.primaryCta.label;
-$("#hero-primary").href = d.hero.primaryCta.target;
-$("#hero-secondary").textContent = d.hero.secondaryCta.label;
-$("#hero-secondary").href = d.hero.secondaryCta.target;
-$("#avatar-initials").textContent = d.person.initials;
-$("#identity-role").textContent = d.person.role;
-$("#header-resume").href = d.person.resumeFile;
-
-const socialLinks = [
-  ["GitHub ↗", d.person.github],
-  ["LinkedIn ↗", d.person.linkedin],
-  [d.person.email, `mailto:${d.person.email}`]
-];
-socialLinks.forEach(([label, href]) => {
-  const a = el("a", "", label);
-  a.href = href;
-  if (!href.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noreferrer"; }
-  $("#social-row").appendChild(a);
-});
-
-// Rotating hero word
-const words = d.hero.rotatingWords;
-let wordIndex = 0;
-const rotatingWord = $("#rotating-word");
-rotatingWord.textContent = words[0];
-setInterval(() => {
-  wordIndex = (wordIndex + 1) % words.length;
-  rotatingWord.animate([{opacity:0, transform:"translateY(7px)"},{opacity:1, transform:"translateY(0)"}], {duration: 320, easing:"ease-out"});
-  rotatingWord.textContent = words[wordIndex];
-}, 2300);
-
-// Stats
-d.quickFacts.forEach((fact) => {
-  const item = el("div", "stat");
-  item.innerHTML = `<strong>${fact.value}</strong><span>${fact.label}</span>`;
-  $("#quick-facts").appendChild(item);
-});
-
-// About
-$("#about-heading").textContent = d.about.heading;
-d.about.paragraphs.forEach((text) => $("#about-copy").appendChild(el("p", "", text)));
-d.about.interests.forEach((item) => $("#interest-row").appendChild(el("span", "chip", item)));
-
-// Audience cards
-d.audiences.forEach((item) => {
-  const card = el("article", "audience-card");
-  const chips = item.chips.map((chip) => `<span class="chip">${chip}</span>`).join("");
-  card.innerHTML = `
-    <div class="audience-label">${item.label}</div>
-    <h3>${item.title}</h3>
-    <p>${item.text}</p>
-    <div class="chip-row">${chips}</div>`;
-  $("#audiences").appendChild(card);
-});
-
-// Projects + filters
-const projectTypes = ["All", ...new Set(d.projects.map((p) => p.type))];
-projectTypes.forEach((type, idx) => {
-  const button = el("button", `filter-button${idx === 0 ? " active" : ""}`, type);
-  button.type = "button";
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".filter-button").forEach((b) => b.classList.remove("active"));
-    button.classList.add("active");
-    renderProjects(type);
-  });
-  $("#project-filters").appendChild(button);
-});
-
-function renderProjects(filter = "All") {
-  const grid = $("#projects-grid");
-  grid.innerHTML = "";
-  d.projects.filter((p) => filter === "All" || p.type === filter).forEach((project) => {
-    const card = el("article", "project-card");
-    const stack = project.stack.slice(0, 6).map((s) => `<span>${s}</span>`).join("");
-    card.innerHTML = `
-      <div class="project-meta"><span>${project.type}</span><span>${project.period}</span></div>
-      <h3>${project.title}</h3>
-      <p>${project.summary}</p>
-      <div class="project-stack">${stack}</div>
-      <div class="project-footer"><span class="mini-label">${project.status}</span><button type="button">View case study →</button></div>`;
-    card.querySelector("button").addEventListener("click", () => openProject(project));
-    grid.appendChild(card);
-  });
+function element(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
 }
-renderProjects();
-
-// Project dialog
-function openProject(project) {
-  const contributions = project.contributions.map((c) => `<li>${c}</li>`).join("");
-  const stack = project.stack.map((s) => `<span class="chip">${s}</span>`).join("");
-  const repo = project.github ? `<a class="button button-primary" href="${project.github}" target="_blank" rel="noreferrer">View repository ↗</a>` : "";
-  $("#dialog-content").innerHTML = `
-    <div class="dialog-body">
-      <p class="eyebrow">${project.type} • ${project.period}</p>
-      <h2>${project.title}</h2>
-      <p class="dialog-summary">${project.summary}</p>
-      <div class="dialog-section"><h3>Problem</h3><p>${project.problem}</p></div>
-      <div class="dialog-section"><h3>What I worked on</h3><ul>${contributions}</ul></div>
-      <div class="dialog-section"><h3>Technology</h3><div class="chip-row">${stack}</div></div>
-      ${repo}
-    </div>`;
-  $("#project-dialog").showModal();
+const grid = document.querySelector('#project-grid');
+for (const slug of Object.keys(projectConfig)) {
+  const config = projectConfig[slug];
+  const project = data.projects.find(p => p.slug === slug);
+  const card = element('article', 'project-card');
+  card.dataset.category = config.group;
+  const art = element('div', 'project-art art-' + config.art);
+  art.append(element('span', 'art-label', config.label));
+  const visual = element('div');
+  visual.innerHTML = config.visual;
+  art.append(visual, element('span', 'art-caption', config.caption));
+  const body = element('div', 'project-body');
+  body.append(element('div', 'project-meta', project.period + ' · ' + (slug === 'deepfake-interception' ? 'In development' : project.type)), element('h3', '', config.title));
+  const summary = slug === 'deepfake-interception' ? 'An ongoing team project exploring computer vision and audio analysis to detect manipulated video and synthetic speech.' : project.summary;
+  body.append(element('p', '', summary));
+  const tags = element('div', 'tags');
+  project.stack.slice(0, 4).forEach(skill => tags.append(element('span', '', skill)));
+  body.append(tags);
+  const links = element('div', 'project-links');
+  const details = element('details');
+  details.append(element('summary', '', 'Project details'), element('p', '', project.problem));
+  const approach = slug === 'deepfake-interception'
+    ? 'Current focus: preprocessing, video and voice analysis, model evaluation, and integration. Real-time detection is a project objective; the system is still under development.'
+    : project.contributions.join(' ');
+  details.append(element('p', '', approach));
+  if (slug === 'freemium-gaming') details.append(element('p', '', 'Repository documentation credits Razesh Soni. See the source for attribution and project history.'));
+  const source = element('a', '', 'View source');
+  source.href = repoBase + config.repo;
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  source.setAttribute('aria-label', 'View ' + config.title + ' source on GitHub');
+  links.append(details, source);
+  body.append(links);
+  card.append(art, body);
+  grid.append(card);
 }
-$("#dialog-close").addEventListener("click", () => $("#project-dialog").close());
-$("#project-dialog").addEventListener("click", (e) => {
-  const rect = e.currentTarget.getBoundingClientRect();
-  const outside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
-  if (outside) e.currentTarget.close();
+document.querySelectorAll('[data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    let count = 0;
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+      if (!card.hidden) count++;
+    });
+    document.querySelector('#project-count').textContent = count + ' projects shown';
+  });
 });
-
-// Skills
-d.skills.forEach((group) => {
-  const card = el("article", "skill-card");
-  card.innerHTML = `<h3>${group.category}</h3><div class="skill-items">${group.items.map((x) => `<span>${x}</span>`).join("")}</div>`;
-  $("#skills-grid").appendChild(card);
+data.skills.slice(0, 4).forEach(skill => {
+  const group = element('div', 'skill-group');
+  group.append(element('h3', '', skill.category), element('p', '', skill.items.join(' · ')));
+  document.querySelector('#skills').append(group);
 });
-
-// Experience
-d.experience.forEach((item) => {
-  const row = el("article", "timeline-item");
-  row.innerHTML = `
-    <span class="timeline-dot"></span>
-    <div class="timeline-top"><div><h3>${item.company}</h3><p class="timeline-role">${item.role} • ${item.location}</p></div><span class="timeline-period">${item.period}</span></div>
-    <ul>${item.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`;
-  $("#experience-timeline").appendChild(row);
+data.experience.forEach(job => {
+  const row = element('article', 'experience-row');
+  const description = element('div');
+  description.append(element('h3', '', job.company), element('p', 'experience-role', job.role), element('p', '', job.bullets.slice(0, 2).join(' ')));
+  row.append(element('span', 'experience-date', job.period), description);
+  document.querySelector('#experience-list').append(row);
 });
-
-// Education
-d.education.forEach((item) => {
-  const card = el("article", "education-card");
-  card.innerHTML = `<h3>${item.institution}</h3><p>${item.degree}</p><p>${item.location} • ${item.period}</p><p class="edu-detail">${item.detail}</p>`;
-  $("#education-list").appendChild(card);
+data.certifications.forEach(certification => document.querySelector('#certifications').append(element('li', '', certification)));
+const toggle = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+function closeMenu() { toggle.setAttribute('aria-expanded', 'false'); navigation.classList.remove('is-open'); }
+toggle.addEventListener('click', () => {
+  const open = toggle.getAttribute('aria-expanded') !== 'true';
+  toggle.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('is-open', open);
 });
-
-// Certifications
-d.certifications.forEach((item, idx) => {
-  const card = el("article", "cert-card");
-  card.innerHTML = `<span>${String(idx + 1).padStart(2,"0")}</span><p>${item}</p>`;
-  $("#cert-grid").appendChild(card);
-});
-
-// Contact
-$("#collab-heading").textContent = d.collaboration.heading;
-$("#collab-text").textContent = d.collaboration.text;
-d.collaboration.prompts.forEach((item) => $("#collab-list").appendChild(el("div", "", item)));
-$("#email-cta").href = `mailto:${d.person.email}?subject=Portfolio%20Inquiry`;
-$("#linkedin-cta").href = d.person.linkedin;
-$("#contact-email").textContent = d.person.email;
-
-// Footer
-$("#footer-copyright").textContent = d.footer.copyright;
-$("#footer-note").textContent = d.footer.note;
-
-// Theme
-const themeToggle = $("#theme-toggle");
-const savedTheme = localStorage.getItem("portfolio-theme");
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-themeToggle.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("portfolio-theme", next);
-});
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
+document.addEventListener('click', event => { if (!event.target.closest('.header')) closeMenu(); });
+document.querySelector('#year').textContent = new Date().getFullYear();

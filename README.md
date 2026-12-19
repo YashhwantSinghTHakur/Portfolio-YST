@@ -1,50 +1,29 @@
 # Yashwant Singh Thakur — Portfolio
 
-A responsive professional portfolio built from the supplied resume.
+A responsive portfolio focused on data science, machine learning, and AI.
 
-## The important part: edit everything from one place
+## Preview and deploy
 
-All portfolio content lives in **`data.js`**.
+Open `index.html` in a browser or serve this directory with a static web server.
+No installation or build is required. Publish the repository root using GitHub Pages
+or another static host. Google Fonts is optional, with system font fallbacks.
 
-Change only that file to update:
-- name, role, email, phone, location
-- LinkedIn / GitHub / résumé path
-- hero copy and CTAs
-- quick facts
-- about section
-- recruiter / creator messaging
-- skills
-- projects and case-study details
-- experience
-- education
-- certifications
-- collaboration prompts
-- footer content
+## Editing
 
-The UI automatically renders from the data object.
+- `index.html`: introduction, about, education, contact, and metadata.
+- `data.js`: project details, skills, experience, and certifications.
+- `app.js`: project presentation, repository links, filtering, and mobile navigation.
+- `styles.css`: responsive design and reduced-motion support.
+- `Resume YST.pdf`: existing résumé, preserved with the redesign.
 
-## Files
+Content reviewed against the public GitHub portfolio and project documentation on
+19 December 2026. Project graphics are illustrative, not measured results. Deepfake
+detection is an ongoing team project. Gaming project details retain the attribution
+provided in its repository documentation. No unverified live-demo links or model
+performance metrics are included.
 
-- `index.html` — semantic page structure
-- `styles.css` — responsive visual design + light/dark mode
-- `app.js` — renders all content from `data.js`
-- `data.js` — **single source of truth**
-- `Resume YST.pdf` — downloadable résumé
+## Verification
 
-## Add project links
-
-Inside `data.js`, each project has:
-
-```js
-github: ""
-```
-
-Replace the empty string with the exact repository URL when available.
-
-## Run locally
-
-You can simply open `index.html`, or use VS Code Live Server.
-
-## Deploy
-
-Works well on GitHub Pages, Netlify, Cloudflare Pages, or Vercel as a static site.
+Run `node --check app.js` and `node --check data.js`.
+The redesign was checked in a desktop browser and at a 390-pixel mobile width,
+including project filtering, expandable details, and mobile navigation.
