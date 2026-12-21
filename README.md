@@ -27,3 +27,9 @@ performance metrics are included.
 Run `node --check app.js` and `node --check data.js`.
 The redesign was checked in a desktop browser and at a 390-pixel mobile width,
 including project filtering, expandable details, and mobile navigation.
+
+## Local review
+
+Run `python -m http.server 8000 --bind 127.0.0.1` from the root and visit http://127.0.0.1:8000. Select a project filter, expand a card and follow its repository link. Repeat at a narrow viewport with keyboard navigation.
+
+Run `node --test tests/assets.test.mjs` to check local page resources. CI also syntax-checks both scripts. A future browser test should cover keyboard navigation, reduced motion and responsive layout.
