@@ -39,7 +39,7 @@ window.PORTFOLIO_DATA = {
   },
 
   quickFacts: [
-    { value: "4", label: "Featured projects" },
+    { value: "5", label: "Featured projects" },
     { value: "2", label: "Industry trainings" },
     { value: "5", label: "Certifications" },
     { value: "2027", label: "B.Tech graduation" }
@@ -95,6 +95,23 @@ window.PORTFOLIO_DATA = {
   ],
 
   projects: [
+    {
+      slug: "safesignal",
+      title: "SafeSignal AI",
+      period: "Dec 2026",
+      status: "Research prototype",
+      type: "Machine learning / NLP",
+      featured: true,
+      summary: "A traffic incident review tool that classifies reports and estimates disruption. Operators can edit the prediction and checklist before approving or rejecting a record.",
+      problem: "The same description can carry different traffic impact labels. How can a model flag serious disruptions without raising too many false alarms?",
+      contributions: [
+        "I trained text classifiers on public traffic reports and compared missed critical incidents with false alerts.",
+        "I built a Streamlit review screen and a FastAPI service that saves the original prediction and the operator’s decision in SQLite."
+      ],
+      stack: ["Python", "scikit-learn", "FastAPI", "Streamlit", "SQLite"],
+      github: "https://github.com/YashhwantSinghTHakur/SafeSignalAI",
+      evaluation: "https://github.com/YashhwantSinghTHakur/SafeSignalAI/blob/main/EVALUATION.md"
+    },
     {
       slug: "deepfake-interception",
       title: "AI-Based Real-Time Deepfake & Voice Interception System",
