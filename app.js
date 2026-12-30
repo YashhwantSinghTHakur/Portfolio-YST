@@ -3,6 +3,23 @@ document.body.classList.add('js-ready');
 const data = window.PORTFOLIO_DATA;
 const repoBase = 'https://github.com/YashhwantSinghTHakur/';
 const projectConfig = {
+  careerlens: {
+    title: 'CareerLens AI', group: 'ai', wide: true, art: 'signal',
+    label: 'CAREER PLANNING · LOCAL AI', caption: 'From job requirements to interview practice',
+    visual: `<svg viewBox="0 0 380 134" fill="none" aria-hidden="true" focusable="false">
+      <g stroke="#17483f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="65" y="10" width="95" height="114" rx="9" fill="#fff"/>
+        <circle cx="89" cy="36" r="10" fill="#d9edb8"/>
+        <path d="M111 32h31m-31 9h21M82 61h61M82 76h48M82 91h32M82 106h45"/>
+        <path d="M174 88h44V66h43V44h44" stroke-dasharray="4 6"/>
+        <circle cx="218" cy="88" r="7" fill="#fff"/><circle cx="261" cy="66" r="7" fill="#fff"/>
+        <circle cx="305" cy="44" r="19" fill="#ffc360"/><path d="m296 44 6 6 12-13"/>
+        <path d="m175 93 24 25" stroke-width="10"/>
+        <circle cx="156" cy="73" r="29" fill="#d9edb8" stroke-width="5"/>
+        <path d="m144 73 8 8 16-17" stroke-width="5"/>
+      </g>
+    </svg>`
+  },
   safesignal: {
     title: 'SafeSignal AI', group: 'data', repo: 'SafeSignalAI', art: 'signal',
     label: 'TRAFFIC ANALYSIS · NLP', caption: 'From incident report to operator review',
@@ -36,9 +53,10 @@ const grid = document.querySelector('#project-grid');
 for (const slug of Object.keys(projectConfig)) {
   const config = projectConfig[slug];
   const project = data.projects.find(p => p.slug === slug);
+  if (!project) continue;
   const card = element('article', 'project-card');
   card.dataset.category = config.group;
-  if (project.evaluation) card.classList.add('project-feature');
+  if (config.wide || project.evaluation) card.classList.add('project-feature');
   const art = element('div', 'project-art art-' + config.art);
   art.append(element('span', 'art-label', config.label));
   const visual = element('div');
@@ -64,12 +82,15 @@ for (const slug of Object.keys(projectConfig)) {
     evaluation.href = project.evaluation;
     details.append(evaluation);
   }
-  const source = element('a', '', 'View source');
-  source.href = repoBase + config.repo;
-  source.target = '_blank';
-  source.rel = 'noopener noreferrer';
-  source.setAttribute('aria-label', 'View ' + config.title + ' source on GitHub');
-  links.append(details, source);
+  links.append(details);
+  if (config.repo) {
+    const source = element('a', '', 'View source');
+    source.href = repoBase + config.repo;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.setAttribute('aria-label', 'View ' + config.title + ' source on GitHub');
+    links.append(source);
+  }
   body.append(links);
   card.append(art, body);
   grid.append(card);
