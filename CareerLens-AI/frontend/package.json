@@ -1,0 +1,21 @@
+{
+  "name": "careerlens-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "2.15.4",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1",
+    "tailwindcss": "3.4.17",
+    "postcss": "^8.5.6",
+    "autoprefixer": "^10.4.21"
+  }
+}

@@ -1,0 +1,52 @@
+[
+  [
+    "Data analyst",
+    "Education: BTech. Skills: SQL, Python, Power BI, Excel. Projects: Analyzed 25000 records and built sales dashboards.",
+    "Analyze retail data with SQL and Excel. Create Power BI dashboards."
+  ],
+  [
+    "Frontend engineer",
+    "Developed accessible web interfaces with React, TypeScript, CSS and HTML. Improved browser performance.",
+    "Build responsive web pages using TypeScript, React and CSS."
+  ],
+  [
+    "Cloud engineer",
+    "Automated Linux infrastructure with Terraform and Kubernetes on AWS. Deployed Docker containers.",
+    "Manage AWS deployments, Linux systems and Kubernetes clusters with Terraform."
+  ],
+  [
+    "ML engineer",
+    "Trained neural networks for NLP using PyTorch and Python. Evaluated machine learning classifiers.",
+    "Train and evaluate deep learning models with PyTorch for natural language processing."
+  ],
+  [
+    "Product designer",
+    "Designed wireframes and interactive prototypes in Figma. Led usability studies.",
+    "Conduct user research and design product prototypes in Figma."
+  ],
+  [
+    "Backend developer",
+    "Implemented Java Spring Boot REST services with PostgreSQL and Redis caching.",
+    "Create REST APIs in Java with Spring Boot and PostgreSQL."
+  ],
+  [
+    "Analytics engineer",
+    "Built SQL pipelines with dbt, Snowflake and Python. Created Power BI dashboards for data quality.",
+    "Build tested data models with SQL and dbt in Snowflake. Support analysts using Power BI."
+  ],
+  [
+    "Data scientist",
+    "Python, SQL, Pandas, statistics, machine learning. Created churn forecasts and designed experiments.",
+    "Use statistical modeling and Python to predict customer retention and assess experiments."
+  ],
+  [
+    "Full stack developer",
+    "React and TypeScript frontend with Java Spring Boot REST APIs. Deployed using Docker.",
+    "Build React interfaces and maintain Java REST services for customer portals."
+  ],
+  [
+    "Business analyst",
+    "Interviewed customers, gathered requirements, documented user stories and built Excel and Power BI dashboards.",
+    "Work with stakeholders to define reporting needs. Analyze retail data with Excel and Power BI."
+  ]
+]

@@ -4,7 +4,7 @@ const data = window.PORTFOLIO_DATA;
 const repoBase = 'https://github.com/YashhwantSinghTHakur/';
 const projectConfig = {
   careerlens: {
-    title: 'CareerLens AI', group: 'ai', wide: true, demo: 'careerlens.html', art: 'signal',
+    title: 'CareerLens AI', group: 'ai', wide: true, repo: 'Portfolio-YST/tree/main/CareerLens-AI', art: 'signal',
     label: 'CAREER PLANNING · LOCAL AI', caption: 'From job requirements to interview practice',
     visual: `<svg viewBox="0 0 380 134" fill="none" aria-hidden="true" focusable="false">
       <g stroke="#17483f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -83,12 +83,6 @@ for (const slug of Object.keys(projectConfig)) {
     details.append(evaluation);
   }
   links.append(details);
-  if (config.demo) {
-    const demo = element('a', '', 'Try demo');
-    demo.href = config.demo;
-    demo.setAttribute('aria-label', 'Try demo for ' + config.title);
-    links.append(demo);
-  }
   if (config.repo) {
     const source = element('a', '', 'View source');
     source.href = repoBase + config.repo;
