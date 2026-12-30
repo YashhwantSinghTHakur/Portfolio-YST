@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerLens AI · Skill match demo | Yashwant Singh Thakur</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:#112b34;font:16px/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(18px,4vw,48px)}nav,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#205b50}nav span{font:bold 11px system-ui;letter-spacing:2px}h1{font-size:clamp(40px,7vw,70px);line-height:1;letter-spacing:-.055em;margin:42px 0 12px}h1 span{color:#287160}p{margin:8px 0 22px}form{background:white;border:1px solid #dce3e1;border-radius:20px;padding:clamp(16px,3vw,30px)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{font-weight:650}textarea{display:block;width:100%;margin:9px 0 18px;resize:vertical;color:inherit;font:400 16px/1.55 system-ui;padding:14px;border:1px solid #b8ccc6;border-radius:10px}button{font:600 15px system-ui;cursor:pointer;color:#17483f;background:transparent;border:0;padding:12px 0}button[type=submit]{background:#17483f;color:white;border-radius:28px;padding:14px 20px}section{margin:20px 0;border-radius:20px;background:#143e38;color:white;padding:24px}h2{font-size:22px;margin:0 0 15px}h3{font-size:14px;margin:0 0 9px}b{display:inline-block;font-size:14px;background:#d9edb8;color:#143e38;border-radius:20px;padding:4px 12px;margin:0 5px 5px 0}#missing b{background:#ffe1ab}small{display:block;color:#475f60;margin:16px 0} @media(max-width:650px){.pair{grid-template-columns:1fr;gap:4px}nav span{letter-spacing:1px}h3{margin-top:8px}}
+</style>
+<main>
+<nav><a href="./#projects">← Portfolio</a><span>SKILL MATCH DEMO</span></nav>
+<h1>CareerLens <span>AI</span></h1>
+<p>Which skills does your résumé mention? Edit the example or paste your own text to compare it with a job description.</p>
+<form>
+<div class="pair">
+<label>Résumé excerpt<textarea id="resume" rows="5" required maxlength="20000">I used Python and SQL to clean 25,000 sales records and built a Power BI dashboard to track monthly revenue.</textarea></label>
+<label>Job description<textarea id="job" rows="5" required maxlength="20000">Analyze sales data using SQL and Excel. Build Power BI dashboards and automate reporting with Python.</textarea></label>
+</div>
+<div class="actions"><button type="submit">Compare skills</button><button type="reset">Reset example</button></div>
+</form>
+<small>Text stays in this browser tab. This demo checks keywords from a fixed skill list. It doesn’t run the AI models or predict hiring outcomes.</small>
+<section aria-live="polite"><h2 id="result"></h2><div class="pair" id="groups"><div><h3>In both texts</h3><div id="matched"></div></div><div><h3>Only in the job description</h3><div id="missing"></div></div></div></section>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const names="Python|SQL|Excel|Power BI|Tableau|Pandas|NumPy|Machine Learning|Deep Learning|NLP|PyTorch|TensorFlow|Scikit-learn|Statistics|Data Visualization|Data Analysis|ETL|R|Java|JavaScript|TypeScript|React|Node.js|HTML|CSS|Tailwind CSS|Next.js|FastAPI|Django|Flask|Spring Boot|C++|C#|Go|Rust|Git|Docker|Kubernetes|Linux|AWS|Azure|GCP|PostgreSQL|MySQL|MongoDB|Redis|Spark|Hadoop|Airflow|REST|GraphQL|CI/CD|Testing|Figma|Communication|Leadership|Teamwork|Problem Solving|LangChain|LangGraph|RAG|LLM|Generative AI|ChromaDB|Elasticsearch|Terraform|Kafka|Jenkins|Bash|Snowflake|dbt|OpenCV|Matplotlib|Seaborn".split('|');
+const aliases={"ml":"Machine Learning","sklearn":"Scikit-learn","js":"JavaScript","react.js":"React","nodejs":"Node.js","postgres":"PostgreSQL","powerbi":"Power BI","natural language processing":"NLP","restful":"REST"};
+const terms=[...names.map(name=>[name,name]),...Object.entries(aliases)];
+function skills(text){
+  const normalized=text.toLowerCase().replace(/\s+/g,' ');
+  const found=new Set();
+  for(const [key,name] of terms){
+    const term=key.toLowerCase();
+    let pos=normalized.indexOf(term);
+    while(pos!==-1){
+      if(!/[\w+#]/.test(normalized.charAt(pos-1)+normalized.charAt(pos+term.length))){
+        found.add(name);
+        break;
+      }
+      pos=normalized.indexOf(term,pos+1);
+    }
+  }
+  return found;
+}
+function show(id,list){
+  get(id).replaceChildren(...list.map(name=>{
+    const tag=document.createElement('b');
+    tag.textContent=name;
+    return tag;
+  }));
+  if(!list.length)get(id).textContent='None';
+}
+function compare(){
+  const have=skills(get('resume').value);
+  const wanted=[...skills(get('job').value)].sort();
+  const both=wanted.filter(name=>have.has(name));
+  const message=!get('resume').value.trim()?'Enter a résumé excerpt.':!wanted.length?'No recognized skills in the job description. Try SQL or Python.':'';
+  get('groups').style.display=message?'none':'';
+  get('result').textContent=message||both.length+' of '+wanted.length+' recognized job skills in your résumé';
+  show('matched',both);
+  show('missing',wanted.filter(name=>!have.has(name)));
+}
+const form=document.querySelector('form');
+form.onsubmit=e=>{e.preventDefault();compare()};
+form.onreset=()=>queueMicrotask(compare);
+form.oninput=()=>{get('result').textContent='Select Compare skills to update your results.';get('groups').style.display='none'};
+compare();
+</script>
+</html>
