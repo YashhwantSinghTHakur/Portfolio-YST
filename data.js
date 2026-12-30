@@ -96,6 +96,20 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
+      slug: "careerlens",
+      title: "CareerLens AI",
+      period: "Dec 2026",
+      type: "Agentic AI / NLP",
+      featured: true,
+      summary: "CareerLens compares a résumé with a job description, highlights skills the résumé doesn’t mention, and turns those gaps into a learning plan and mock interview questions.",
+      problem: "Which requirements can I already show evidence for, and what should I practice before the interview?",
+      contributions: [
+        "I combined keyword matching with MiniLM embeddings so applicants can compare exact terms with similarities in meaning.",
+        "I used LangGraph to coordinate résumé analysis, study planning and interview practice. A document chat lets users check answers against cited passages from their own files."
+      ],
+      stack: ["React", "FastAPI", "LangGraph", "Ollama", "ChromaDB", "scikit-learn"]
+    },
+    {
       slug: "safesignal",
       title: "SafeSignal AI",
       period: "Dec 2026",
